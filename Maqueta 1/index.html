@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- NUEVO: Escudo CSP (Content Security Policy) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com https://api.qrserver.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com; script-src 'self' 'unsafe-inline';">
+<title>TechNova | E-commerce</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="navbar">
+<div class="logo">Tech<span>Nova</span></div>
+<div class="search-bar">
+<i class='bx bx-search'></i>
+<input type="text" id="search-input" placeholder="Buscar productos (ej. Laptop, Ratón)...">
+</div>
+<div class="nav-icons">
+<div class="cart-icon" id="cart-icon">
+<i class='bx bx-cart-alt'></i>
+<span class="cart-badge" id="cart-count">0</span>
+</div>
+</div>
+</header>
+<main class="hero">
+<h1>El futuro en tus manos</h1>
+<p>Tecnología premium con diseño vanguardista.</p>
+</main>
+<div class="shop-container">
+<aside class="filters-sidebar">
+<h3><i class='bx bx-filter-alt'></i> Filtros</h3>
+<div class="filter-group">
+<label for="category-filter">Categoría:</label>
+<select id="category-filter">
+<option value="all">Todas las categorías</option>
+<option value="audio">Audio</option>
+<option value="perifericos">Periféricos</option>
+<option value="wearables">Wearables</option>
+<option value="componentes">Componentes PC</option>
+<option value="laptops">Laptops / Tablets</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="price-filter">Precio máx: $<span id="price-value">3000</span></label>
+<input type="range" id="price-filter" min="10" max="3000" value="3000" step="50">
+</div>
+</aside>
+<section class="products-section">
+<div class="sort-bar">
+<span id="results-count">Mostrando resultados...</span>
+<div class="sort-controls">
+<label for="sort-filter">Ordenar por:</label>
+<select id="sort-filter">
+<option value="default">Destacados</option>
+<option value="price-asc">Precio: Menor a Mayor</option>
+<option value="price-desc">Precio: Mayor a Menor</option>
+<option value="rating">Mejor Valorados</option>
+<option value="popular">Más Populares</option>
+</select>
+</div>
+</div>
+<div class="products-grid" id="products-grid"></div>
+<div id="no-results" class="no-results" style="display: none;">
+<i class='bx bx-search-alt-2'></i>
+<p>No se encontraron productos con tu búsqueda.</p>
+</div>
+<div class="pagination" id="pagination"></div>
+</section>
+</div>
+<footer class="footer">
+<div class="footer-col">
+<h3>Tech<span>Nova</span></h3>
+<p>Innovación y seguridad en cada compra.</p>
+</div>
+<div class="footer-col">
+<h4>Políticas</h4>
+<ul><li>Términos y Condiciones</li><li>Política de Privacidad</li><li>Devoluciones</li></ul>
+</div>
+<div class="footer-col">
+<h4>Pago Seguro</h4>
+<div class="payment-icons"><i class='bx bxl-visa'></i><i class='bx bxl-mastercard'></i><i class='bx bx-qr-scan'></i></div>
+</div>
+</footer>
+<div class="cart-sidebar" id="cart-sidebar">
+<div class="cart-header"><h2>Tu Carrito</h2><i class='bx bx-x close-cart' id="close-cart"></i></div>
+<div class="cart-items" id="cart-items"></div>
+<div class="cart-footer">
+<div class="cart-total"><span>Subtotal:</span><span id="total-price">$0.00</span></div>
+<button class="checkout-btn" id="checkout-btn">Proceder al Pago Seguro</button>
+</div>
+</div>
+<div class="overlay" id="overlay"></div>
+<div class="product-modal" id="product-modal">
+<div class="product-modal-content">
+<i class='bx bx-x close-product-modal' id="close-product-modal"></i>
+<img src="" alt="" id="modal-img" class="modal-img">
+<div class="modal-info">
+<span class="modal-category" id="modal-category"></span>
+<h2 id="modal-title"></h2>
+<div class="stars"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star-half'></i></div>
+<p class="modal-price" id="modal-price"></p>
+<p class="modal-desc">Producto premium con materiales de alta calidad y tecnología de última generación.</p>
+<button class="add-btn modal-add-btn" id="modal-add-btn">Agregar al Carrito</button>
+</div>
+</div>
+</div>
+<div class="checkout-modal" id="checkout-modal">
+<div id="checkout-step-1" class="checkout-step active">
+<h2>Logística y Envío</h2>
+<p>Ingresa tu dirección para calcular el costo de entrega ($1.50 por kilómetro).</p>
+<input type="text" id="shipping-address" class="checkout-input" placeholder="Ej. Av. Primavera 123">
+<button class="checkout-btn" id="calc-shipping-btn">Calcular Tarifa</button>
+</div>
+<div id="checkout-step-2" class="checkout-step">
+<i class='bx bx-check-circle success-icon'></i>
+<h2>Resumen de Orden</h2>
+<div class="invoice-details">
+<p>Subtotal: <span id="inv-subtotal"></span></p>
+<p>Envío (<span id="inv-km"></span> km): <span id="inv-shipping"></span></p>
+<h3 class="final-total">Total a Pagar: <span id="inv-total"></span></h3>
+</div>
+<p>Escanea el código QR para confirmar el pedido.</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=PagoSimulado&color=00d2ff&bgcolor=15151a" alt="QR" class="qr-code">
+<button class="close-modal-btn" id="close-checkout-modal">Finalizar y Cerrar</button>
+</div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.min.js"></script>
+</body>
+</html>
